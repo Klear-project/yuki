@@ -1,0 +1,53 @@
+{
+  "name": "yuki",
+  "version": "1.0.0",
+  "description": "Yuki - Your AI Companion with Persistent Memory",
+  "main": "dist/index.js",
+  "bin": {
+    "yuki": "./dist/index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "bun src/index.tsx",
+    "build": "bun run tsc && sed -i '1i #!/usr/bin/env bun' dist/index.js && chmod +x dist/index.js",
+    "build:bin": "bun build --compile src/index.tsx --outfile dist/yuki",
+    "start": "bun dist/index.js",
+    "test": "bun test"
+  },
+  "keywords": [
+    "ai",
+    "companion",
+    "memory",
+    "llm"
+  ],
+  "author": "Klear-project",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Klear-project/yuki.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@opentui/core": "latest",
+    "@opentui/react": "latest",
+    "ai": "^6.0.175",
+    "axios": "^1.16.0",
+    "cheerio": "^1.2.0",
+    "chromadb": "^3.4.3",
+    "chromadb-default-embed": "^2.14.0",
+    "dotenv": "^16.3.1",
+    "openai": "^4.20.0",
+    "react": "^19.2.5",
+    "turndown": "^7.2.4",
+    "uuid": "^9.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^19.2.14",
+    "@types/turndown": "^5.0.6",
+    "typescript": "^5.3.2"
+  }
+}
